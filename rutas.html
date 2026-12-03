@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rutas - Transporte Escolar Chino y Nacho</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+
+  <div class="container-fluid" id="contenedor-rutas">
+    <div class="row" id="fila-rutas">
+
+      <nav id="menu-lateral" class="col-md-3 col-lg-2 d-md-block menu-lateral collapse text-white min-vh-100 p-3">
+        <h4 class="text-center py-3" id="titulo-marca">🚌 CHINO Y NACHO</h4>
+        <p class="text-center small mb-4 subtitulo-menu" id="subtitulo-marca">TRANSPORTE ESCOLAR</p>
+        <ul class="nav flex-column nav-pills" id="lista-navegacion">
+          <li class="nav-item mb-2">
+            <a href="dashboard.html" class="nav-link" id="enlace-menu-panel"><i class="bi bi-speedometer2 me-2"></i> Panel</a>
+          </li>
+          <li class="nav-item mb-2">
+            <a href="usuarios.html" class="nav-link" id="enlace-menu-usuarios"><i class="bi bi-people me-2"></i> Usuarios</a>
+          </li>
+          <li class="nav-item mb-2">
+            <a href="conductores.html" class="nav-link" id="enlace-menu-conductores"><i class="bi bi-person-badge me-2"></i> Conductores</a>
+          </li>
+          <li class="nav-item mb-2">
+            <a href="rutas.html" class="nav-link active" id="enlace-menu-rutas"><i class="bi bi-signpost-split me-2"></i> Rutas</a>
+          </li>
+          <li class="nav-item mb-2">
+            <a href="paradas.html" class="nav-link" id="enlace-menu-paradas"><i class="bi bi-geo-alt me-2"></i> Paradas</a>
+          </li>
+          <li class="nav-item mb-2">
+            <a href="viajes.html" class="nav-link" id="enlace-menu-viajes"><i class="bi bi-bus-front me-2"></i> Viajes</a>
+          </li>
+          <li class="nav-item mb-2">
+            <a href="estudiantes.html" class="nav-link" id="enlace-menu-estudiantes"><i class="bi bi-mortarboard-fill me-2"></i> Estudiantes</a>
+          </li>
+          <li class="nav-item mb-2">
+            <a href="ruta-paradas.html" class="nav-link" id="enlace-menu-ruta-paradas"><i class="bi bi-signpost-2 me-2"></i> Ruta Paradas</a>
+          </li>
+        </ul>
+      </nav>
+
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4" id="contenido-rutas">
+
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom" id="barra-superior">
+          <h1 class="h2" id="titulo-pagina-rutas"><i class="bi bi-signpost-split me-2"></i>Rutas</h1>
+          <div class="btn-toolbar mb-2 mb-md-0 align-items-center" id="acciones-usuario">
+            <span class="navbar-text me-3 fw-bold text-secondary" id="nombre-usuario-visible">
+              <i class="bi bi-person-circle me-1"></i> Invitado
+            </span>
+            <a href="index.html" class="btn btn-sm btn-outline-danger px-3 rounded-pill" id="boton-salir">
+              <i class="bi bi-box-arrow-right"></i> Salir
+            </a>
+          </div>
+        </div>
+
+        <div id="contenedor-aviso"></div>
+
+        <div class="card shadow-sm border-0 mb-4" id="tarjeta-formulario-ruta">
+          <div class="card-body p-4">
+            <h5 class="card-title mb-3" id="titulo-formulario">Registrar Ruta</h5>
+            <form id="formulario-ruta">
+              <div class="row g-3 align-items-end" id="campos-ruta">
+                <div class="col-md-6">
+                  <label for="nombre-ruta" class="form-label fw-bold">Nombre de la Ruta</label>
+                  <input type="text" class="form-control" id="nombre-ruta" maxlength="60" placeholder="Ej. Ruta Norte" required>
+                </div>
+                <div class="col-md-3">
+                  <label for="turno-ruta" class="form-label fw-bold">Turno</label>
+                  <select class="form-select" id="turno-ruta" required>
+                    <option value="">Selecciona un turno...</option>
+                    <option value="Mañana">Mañana</option>
+                    <option value="Tarde">Tarde</option>
+                    <option value="Noche">Noche</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <button type="submit" class="btn btn-amarillo w-100 py-2" id="boton-guardar">
+                    <i class="bi bi-check-lg me-1"></i> Guardar
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4" id="tarjeta-tabla-rutas">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3" id="cabecera-tabla-rutas">
+              <h5 class="card-title mb-0" id="titulo-tabla-rutas">Listado de Rutas</h5>
+              <span class="badge bg-warning text-dark fw-bold" id="contador-rutas">3 rutas</span>
+            </div>
+            <div class="table-responsive" id="contenedor-tabla-rutas">
+              <table class="table table-hover align-middle rounded overflow-hidden" id="tabla-rutas">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Turno</th>
+                  </tr>
+                </thead>
+                <tbody id="cuerpo-tabla-rutas">
+                  <tr>
+                    <td>1</td>
+                    <td>Ruta Norte</td>
+                    <td>Mañana</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Ruta Sur</td>
+                    <td>Tarde</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Ruta Centro</td>
+                    <td>Mañana</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4" id="tarjeta-mapa-rutas">
+          <div class="card-body p-4">
+            <h5 class="card-title mb-2" id="titulo-mapa-rutas">Mapa de cobertura de rutas</h5>
+            <p class="text-muted small mb-3" id="descripcion-mapa-rutas">
+              Vista general de referencia para organizar los recorridos escolares.
+            </p>
+            <div class="ratio ratio-16x9" id="contenedor-mapa-rutas">
+              <iframe
+                id="mapa-cobertura-rutas"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-68.2200%2C-16.5400%2C-68.0800%2C-16.4700&amp;layer=mapnik"
+                title="Mapa de cobertura de rutas escolares"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./js/panel.js"></script>
+</body>
+</html>
